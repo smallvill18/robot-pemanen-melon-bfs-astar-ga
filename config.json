@@ -1,0 +1,42 @@
+{
+  "_catatan": "Legenda peta: '.' jalan tanah mulus, 'm' berlumpur, 'w' genangan/berbahaya, '#' rintangan (pagar/parit, tidak bisa dilewati). Ubah peta/tujuan/parameter di sini tanpa menyentuh kode.",
+  "grid": [
+    "....mm....#....",
+    ".##.mm.#..#..m.",
+    ".#.....#.mm..m.",
+    "...ww..#....##.",
+    "mm.ww..........",
+    "......###.mm...",
+    ".##.m...#.mm...",
+    "....m...#.ww...",
+    ".#....m...ww.#.",
+    ".#....m......#.",
+    "....###..mm....",
+    "mm.......mm....",
+    "...ww..##....m.",
+    "...ww...#....m.",
+    "..............."
+  ],
+  "costs": { ".": 1, "m": 3, "w": 5 },
+  "start": [0, 0],
+  "goals": [
+    { "name": "M1",  "pos": [2, 4],   "ripeness": 90 },
+    { "name": "M2",  "pos": [2, 12],  "ripeness": 40 },
+    { "name": "M3",  "pos": [4, 10],  "ripeness": 75 },
+    { "name": "M4",  "pos": [7, 6],   "ripeness": 55 },
+    { "name": "M5",  "pos": [9, 4],   "ripeness": 95 },
+    { "name": "M6",  "pos": [6, 13],  "ripeness": 20 },
+    { "name": "M7",  "pos": [11, 12], "ripeness": 80 },
+    { "name": "M8",  "pos": [13, 2],  "ripeness": 60 },
+    { "name": "M9",  "pos": [14, 10], "ripeness": 30 },
+    { "name": "M10", "pos": [8, 12],  "ripeness": 70 }
+  ],
+  "algoritma": "A*",
+  "prioritas": {
+    "_catatan": "Ambang tegas (tanpa fuzzy): kematangan >= tinggi_min -> tinggi, >= sedang_min -> sedang, selain itu rendah.",
+    "tinggi_min": 70,
+    "sedang_min": 40,
+    "nilai": { "tinggi": 100, "sedang": 50, "rendah": 10 }
+  },
+  "ga": { "pop": 150, "generations": 300, "pc": 0.9, "pm": 0.4, "tournament": 3, "elitism": 2, "alpha": 1.0, "seed": 42 }
+}
